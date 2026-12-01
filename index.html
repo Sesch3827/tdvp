@@ -37,17 +37,15 @@ header button{padding:8px 12px}.panel .hint{display:none}
 
 .camera-preview{display:flex;flex:1;min-height:110px;position:relative;align-items:center;justify-content:center;padding:0;overflow:hidden;background:#030a12;border:1px solid #24506a;width:100%}.camera-preview img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}.camera-preview span{position:absolute;bottom:8px;right:8px;font-size:10px;background:#06111ccc;padding:5px 8px;border-radius:4px}.camera-actions{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:10px 0}.camera-panel #last{font-size:11px}.modal{position:fixed;inset:0;background:#020812eb;z-index:50;display:none;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.modal-inner{width:min(100%,1050px);max-height:95dvh;overflow:auto;border:1px solid #31657e;border-radius:12px;background:#0b1c2b;padding:16px}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.modal-head h2{margin:0;color:var(--cyan);font-size:15px}.modal-inner .log{height:min(55dvh,460px);overflow:auto}.camera-large{width:100%;max-height:75dvh;object-fit:contain;background:#030a12;display:block}.modal-inner .hint{margin:12px 0}.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .ptz-controls{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin:12px 0}.ptz-pad{display:grid;grid-template-columns:repeat(3,48px);gap:5px}.ptz-pad button,.ptz-zoom button{padding:10px;min-height:42px;font-size:18px}.ptz-zoom{display:grid;gap:5px}.ptz-step{display:grid;gap:6px;color:var(--muted);font-size:12px}.ptz-step select{background:#122d41;color:#dcf9ff;border:1px solid #37728b;padding:9px;border-radius:6px}.camera-large{max-height:58dvh}.camera-actions button{padding:6px 9px;font-size:11px}
-.camera-auth{max-width:420px}.camera-auth form{display:grid;gap:12px}.camera-auth label{display:grid;gap:5px;color:var(--muted)}.camera-auth input{width:100%;padding:10px;border:1px solid #37728b;border-radius:6px;background:#071421;color:#e6f7ff;font:inherit}.camera-auth .hint{overflow-wrap:anywhere}#cameraAuthModal{z-index:60}
 </style></head><body><main class="wrap">
-<header><div><div class="eyebrow">TD-VP // TELEMETRY SYSTEM</div><h1>STORM <span>COMMAND</span></h1><div class="subtitle">MICRO:BIT WIRELESS WEATHER PROBE • V1.4.1</div></div><div class="controls"><span class="status"><span class="dot" id="dot"></span><span id="status">IKKE TILKOBLET</span></span><button id="connect">KOBLE TIL USB</button><button id="recordToggle" disabled>STOPP MÅLING</button><button id="demo">START DEMO</button><button id="showLog">LOGG / DEBUG</button></div></header>
+<header><div><div class="eyebrow">TD-VP // TELEMETRY SYSTEM</div><h1>STORM <span>COMMAND</span></h1><div class="subtitle">MICRO:BIT WIRELESS WEATHER PROBE • V1.4.2</div></div><div class="controls"><span class="status"><span class="dot" id="dot"></span><span id="status">IKKE TILKOBLET</span></span><button id="connect">KOBLE TIL USB</button><button id="recordToggle" disabled>STOPP MÅLING</button><button id="demo">START DEMO</button><button id="showLog">LOGG / DEBUG</button></div></header>
 <div class="grid"><section class="panel"><h2>01 // Vindhastighet</h2><svg class="dial" viewBox="0 0 300 300" aria-label="Vindhastighetsmåler"><circle class="ring" cx="150" cy="150" r="105" stroke-dasharray="495 660" transform="rotate(135 150 150)"/><circle class="arc" id="speedArc" cx="150" cy="150" r="105"/><g id="ticks"></g><text x="150" y="73" fill="#87b4c8" text-anchor="middle" font-size="11" letter-spacing="3">WIND SPEED</text></svg><div class="reading"><div class="big"><span id="speed">--.-</span> <span class="unit">m/s</span></div></div><div class="subread">Kast: <strong id="gust">--.-</strong> m/s · <span id="beaufort">Ingen data</span></div></section>
 <section class="panel"><h2>02 // Vindretning</h2><svg class="compass" viewBox="0 0 300 300" aria-label="Kompass"><circle cx="150" cy="150" r="114" fill="#081725" stroke="#285b70" stroke-width="2"/><circle cx="150" cy="150" r="92" fill="none" stroke="#1d3f54" stroke-dasharray="2 8"/><g fill="#a6d0df" font-size="15" font-weight="700" text-anchor="middle"><text x="150" y="26">N</text><text x="273" y="155">Ø</text><text x="150" y="288">S</text><text x="27" y="155">V</text></g><g id="compassTicks"></g><g class="needle" id="needle"><path d="M150 45 L138 157 L150 145 L162 157 Z" fill="#52e7ff"/><path d="M150 255 L138 157 L150 168 L162 157 Z" fill="#39647c"/></g><circle cx="150" cy="150" r="8" fill="#e2fcff"/></svg><div class="big"><span id="direction">---</span><span class="unit">°</span></div><div class="subread" id="cardinal">Retning ikke tilgjengelig</div></section>
 <section class="panel"><h2>03 // Atmosfæriske målinger</h2><div class="metrics"><div class="metric"><div class="label">LUFTTRYKK</div><div class="value"><span id="pressure">----</span> <small>hPa</small></div></div><div class="metric"><div class="label">TEMPERATUR</div><div class="value"><span id="temp">--.-</span> <small>°C</small></div></div><div class="metric"><div class="label">NEDBØR</div><div class="value"><span id="rain">--.-</span> <small>mm</small></div></div><div class="metric"><div class="label">MÅLINGER</div><div class="value" id="count">0</div></div></div><p class="hint">Verdier vises når de mottas fra micro:bit. Manglende sensorer vises som streker.</p></section>
 <section class="panel wide"><h2>04 // Vindhastighet over tid</h2><canvas class="chart" id="chart"></canvas><div class="subread">Siste 120 målinger · lokal tid</div></section>
-<section class="panel camera-panel"><h2>05 // AXIS 215 PTZ · LIVE</h2><button class="camera-preview" id="openCamera" title="Vis større kamerabilde"><img id="cameraPreview" alt="Kamerabilde fra Axis 215 PTZ"><span>TRYKK FOR STØRRE BILDE</span></button><div class="camera-actions"><span id="cameraStatus">Kobler til kamera …</span><button id="cameraLogin">LOGG INN</button><button id="cameraRefresh">OPPDATER</button></div><div class="tag" id="last">Venter på målinger …</div></section></div>
+<section class="panel camera-panel"><h2>05 // AXIS 215 PTZ · LIVE</h2><button class="camera-preview" id="openCamera" title="Vis større kamerabilde"><img id="cameraPreview" alt="Kamerabilde fra Axis 215 PTZ"><span>TRYKK FOR STØRRE BILDE</span></button><div class="camera-actions"><span id="cameraStatus">Kobler til kamera …</span><button id="cameraLogin">LOGG INN ↗</button><button id="cameraRefresh">OPPDATER</button></div><div class="tag" id="last">Venter på målinger …</div></section></div>
 <div class="footer"><span>TD-VP • DATA LAGRES I DENNE NETTLESEREN • SD-KORT KOMMER SENERE</span><span id="clock"></span></div></main>
-<div class="modal" id="cameraModal" role="dialog" aria-modal="true" aria-label="Kameravisning"><div class="modal-inner"><div class="modal-head"><h2>AXIS 215 PTZ // KAMERAVISNING</h2><button id="closeCamera">LUKK ✕</button></div><img class="camera-large" id="cameraLarge" alt="Stort kamerabilde"><div class="ptz-controls"><div class="ptz-pad"><span></span><button data-ptz="up" aria-label="Opp">↑</button><span></span><button data-ptz="left" aria-label="Venstre">←</button><button data-ptz="home" aria-label="Hjem" title="Hjemmeposisjon">⌂</button><button data-ptz="right" aria-label="Høyre">→</button><span></span><button data-ptz="down" aria-label="Ned">↓</button><span></span></div><div class="ptz-zoom"><button data-ptz="in" aria-label="Zoom inn">＋</button><button data-ptz="out" aria-label="Zoom ut">−</button></div><label class="ptz-step">STEGLENGDE<select id="ptzStep"><option value="small">Liten</option><option value="medium" selected>Middels</option><option value="large">Stor</option></select></label></div><p class="hint" id="ptzStatus" role="status">Logg inn på kameraet ved behov. Ett trykk gir ett steg.</p><div class="modal-actions"><button id="cameraLoginLarge">LOGG INN</button><button id="cameraRefreshLarge">OPPDATER BILDE</button><a href="http://10.0.1.39/" target="_blank" rel="noopener noreferrer">KAMERAETS EGET GRENSESNITT ↗</a></div></div></div>
-<div class="modal" id="cameraAuthModal" role="dialog" aria-modal="true" aria-label="Kamerainnlogging"><div class="modal-inner camera-auth"><div class="modal-head"><h2>AXIS 215 PTZ // INNLOGGING</h2><button id="closeCameraAuth" type="button">LUKK ✕</button></div><form id="cameraAuthForm"><label>Brukernavn<input id="cameraUser" autocomplete="username" required></label><label>Passord<input id="cameraPassword" type="password" autocomplete="current-password" required></label><button id="cameraAuthSubmit" type="submit">LOGG INN</button><p class="hint" id="cameraAuthStatus" role="status">Bruk kameraets egen bruker. Opplysningene beholdes bare i denne økten. Kameraet bruker ukryptert HTTP på lokalnettet.</p></form></div></div>
+<div class="modal" id="cameraModal" role="dialog" aria-modal="true" aria-label="Kameravisning"><div class="modal-inner"><div class="modal-head"><h2>AXIS 215 PTZ // KAMERAVISNING</h2><button id="closeCamera">LUKK ✕</button></div><img class="camera-large" id="cameraLarge" alt="Stort kamerabilde"><div class="ptz-controls"><div class="ptz-pad"><span></span><button data-ptz="up" aria-label="Opp">↑</button><span></span><button data-ptz="left" aria-label="Venstre">←</button><button data-ptz="home" aria-label="Hjem" title="Hjemmeposisjon">⌂</button><button data-ptz="right" aria-label="Høyre">→</button><span></span><button data-ptz="down" aria-label="Ned">↓</button><span></span></div><div class="ptz-zoom"><button data-ptz="in" aria-label="Zoom inn">＋</button><button data-ptz="out" aria-label="Zoom ut">−</button></div><label class="ptz-step">STEGLENGDE<select id="ptzStep"><option value="small">Liten</option><option value="medium" selected>Middels</option><option value="large">Stor</option></select></label></div><p class="hint" id="ptzStatus" role="status">Logg inn på kameraet ved behov. Ett trykk gir ett steg.</p><div class="modal-actions"><button id="cameraLoginLarge">LOGG INN ↗</button><button id="cameraRefreshLarge">OPPDATER BILDE</button><a href="http://10.0.1.39/" target="_blank" rel="noopener noreferrer">KAMERAETS EGET GRENSESNITT ↗</a></div></div></div>
 <div class="modal" id="logModal" role="dialog" aria-modal="true" aria-label="Logg og debugger"><div class="modal-inner"><div class="modal-head"><h2>LOGG / DEBUG</h2><button id="closeLog">LUKK ✕</button></div><p class="hint">Støttet format: <code>direction:NE,speed:4.2,pressure:1013,temperature:18.5,rain:2.4</code>. Én tekstlinje per pakke, baudrate 115200. Lufttrykk er midlertidig deaktivert.</p><div class="log" id="log">Ingen data mottatt.</div><div class="modal-actions"><button id="export">LAST NED CSV</button><button id="clear">TØM LAGREDE MÅLINGER</button></div></div></div>
 <script>
 "use strict";
@@ -123,106 +121,54 @@ $("recordToggle").onclick=()=>{if(mode!=="serial")return;recordingEnabled=!recor
 $("connect").onclick=async()=>{if(mode==="serial"){await disconnect();return}if(!("serial" in navigator)){alert("Web Serial støttes ikke her. Bruk Chrome på Chromebook over HTTPS.");return}stopDemo();let buffer="";try{port=await navigator.serial.requestPort();await port.open({baudRate:115200});recordingEnabled=true;setMode("serial");while(port?.readable){reader=port.readable.getReader();try{while(true){const{value,done}=await reader.read();if(done)break;buffer+=new TextDecoder().decode(value,{stream:true});const lines=buffer.split(/\r?\n/);buffer=lines.pop()||"";for(const line of lines.slice(-30))acceptSerialLine(line);if(buffer.length>2048){rejectSerial("For lang pakke",buffer);buffer=""}}}finally{reader.releaseLock();reader=null}}}catch(e){if(e.name!=="NotFoundError")alert("Seriell tilkobling: "+e.message)}finally{if(buffer.trim()&&mode==="serial")rejectSerial("Ufullstendig pakke uten linjeskift",buffer);const closingPort=port;port=null;reader=null;setMode("off");if(serialFlushTimer){clearInterval(serialFlushTimer);serialFlushTimer=null}pendingSerial=null;if(closingPort){try{await closingPort.close()}catch{}}}};
 $("export").onclick=()=>{const header=["time","speed_ms","direction_deg","pressure_hpa","temperature_c","rain_mm","gust_ms"],rows=[header.join(",")];for(const d of history)rows.push([new Date(d.time).toISOString(),d.speed??"",d.direction??"",d.pressure??"",d.temp??"",d.rain??"",d.gust??""].join(","));const blob=new Blob(["\ufeff"+rows.join("\r\n")],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="tdvp-"+new Date().toISOString().slice(0,10)+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $("clear").onclick=()=>{if(!confirm("Slette lagrede målinger i denne nettleseren?"))return;history=[];points.length=0;count=0;localStorage.removeItem(STORE);$("count").textContent="0";drawChart()};
-const cameraOrigin="http://10.0.1.39",snapshotUrl=cameraOrigin+"/axis-cgi/jpg/image.cgi?resolution=320x240",ptzUrl=cameraOrigin+"/axis-cgi/com/ptz.cgi";
-let cameraAuth=null,cameraGeneration=0,cameraTimer=null,cameraFrame=null,cameraRequest=null,ptzBusy=false,loginBusy=false;
-function showModal(id){$(id).classList.add("open")}
-function hideModal(id){$(id).classList.remove("open");if(id==="cameraAuthModal")$("cameraPassword").value="";if(id==="cameraModal")$("cameraLarge").removeAttribute("src")}
-function syncCameraControls(){
- const active=!!cameraAuth;
- for(const id of ["cameraLogin","cameraLoginLarge"])$(id).textContent=active?"LOGG UT":"LOGG INN";
- for(const id of ["cameraRefresh","cameraRefreshLarge","ptzStep"])$(id).disabled=!active;
- document.querySelectorAll("[data-ptz]").forEach(b=>b.disabled=!active||ptzBusy);
+const cameraUrl="http://10.0.1.39/axis-cgi/mjpg/video.cgi?resolution=320x240";
+function startCamera(){
+ const preview=$("cameraPreview");
+ preview.src=cameraUrl+"&_="+Date.now();
+ $("cameraStatus").textContent="Kobler til kamera …";
 }
-function clearCamera(){
- cameraGeneration++;clearTimeout(cameraTimer);cameraTimer=null;
- if(cameraRequest)cameraRequest.abort();cameraRequest=null;
- cameraAuth=null;
- for(const id of ["cameraPreview","cameraLarge"])$(id).removeAttribute("src");
- if(cameraFrame)URL.revokeObjectURL(cameraFrame);cameraFrame=null;
- $("cameraPassword").value="";$("cameraStatus").textContent="Ikke innlogget";
- $("ptzStatus").textContent="Logg inn for å aktivere kamerastyring.";syncCameraControls();
-}
-async function cameraFetch(url,auth,signal){
- const response=await fetch(url,{mode:"cors",credentials:"omit",headers:{Authorization:auth},cache:"no-store",signal,redirect:"error"});
- if(!response.ok)throw Object.assign(new Error("HTTP "+response.status),{status:response.status});
- return response;
-}
-function displayFrame(blob){
- if(!blob.type.startsWith("image/"))throw new Error("Kameraet returnerte ikke et bilde");
- const next=URL.createObjectURL(blob),old=cameraFrame;cameraFrame=next;
- $("cameraPreview").src=next;
- if($("cameraModal").classList.contains("open"))$("cameraLarge").src=next;
- if(old)URL.revokeObjectURL(old);
-}
-function cameraError(e){
- if(e.status===401||e.status===403)return "Kameraet avviste innloggingen eller manglende rettigheter ("+e.status+").";
- return "Ingen bekreftet tilgang: sjekk lokalnett og nettleserens CORS/HTTP-tillatelser. En lokal proxy kan være nødvendig.";
-}
-async function pollCamera(g){
- if(!cameraAuth||g!==cameraGeneration)return;
- const controller=new AbortController();cameraRequest=controller;const timeout=setTimeout(()=>controller.abort(),6000);
- try{
-  const res=await cameraFetch(snapshotUrl+"&_="+Date.now(),cameraAuth,controller.signal),blob=await res.blob();
-  if(g!==cameraGeneration)return;
-  displayFrame(blob);$("cameraStatus").textContent="LIVE · BILDEOPPDATERING";
- }catch(e){
-  if(g!==cameraGeneration)return;
-  if(e.status===401||e.status===403){clearCamera();$("cameraStatus").textContent=cameraError(e);return}
-  $("cameraStatus").textContent="Midlertidig bildeproblem – prøver igjen";
- }finally{
-  clearTimeout(timeout);if(cameraRequest===controller)cameraRequest=null;
-  if(g===cameraGeneration&&cameraAuth)cameraTimer=setTimeout(()=>pollCamera(g),700);
- }
-}
-function loginCamera(){
- if(cameraAuth){clearCamera();return}
- $("cameraAuthStatus").textContent="Bruk kameraets egen bruker. Kameraet bruker HTTP på lokalnettet.";
- showModal("cameraAuthModal");$("cameraUser").focus();
-}
-$("cameraAuthForm").onsubmit=async e=>{
- e.preventDefault();if(loginBusy)return;
- loginBusy=true;$("cameraAuthSubmit").disabled=true;
- const controller=new AbortController();cameraRequest=controller;const timeout=setTimeout(()=>controller.abort(),8000),g=++cameraGeneration;
- try{
-  const username=$("cameraUser").value.trim(),password=$("cameraPassword").value;
-  if(username.includes(":"))throw new Error("Ugyldig brukernavn");
-  const bytes=new TextEncoder().encode(username+":"+password);
-  const auth="Basic "+btoa(String.fromCharCode(...bytes));
-  $("cameraPassword").value="";$("cameraAuthStatus").textContent="Kontrollerer innlogging …";
-  const res=await cameraFetch(snapshotUrl+"&_="+Date.now(),auth,controller.signal),blob=await res.blob();
-  if(g!==cameraGeneration)return;
-  displayFrame(blob);cameraAuth=auth;
-  $("cameraStatus").textContent="LIVE · BILDEOPPDATERING";$("ptzStatus").textContent="Innlogget. Ett trykk gir ett steg.";
-  hideModal("cameraAuthModal");syncCameraControls();cameraTimer=setTimeout(()=>pollCamera(g),700);
- }catch(e){if(g===cameraGeneration){cameraAuth=null;$("cameraAuthStatus").textContent=cameraError(e);syncCameraControls()}}
- finally{clearTimeout(timeout);if(cameraRequest===controller)cameraRequest=null;loginBusy=false;$("cameraAuthSubmit").disabled=false}
+$("cameraPreview").onload=()=>{$("cameraStatus").textContent="MJPEG LIVE · 10.0.1.39"};
+$("cameraPreview").onerror=()=>{
+ $("cameraStatus").textContent="Ingen videostrøm – logg inn på kameraet og trykk Oppdater";
 };
-$("closeCameraAuth").onclick=()=>{if(loginBusy){cameraGeneration++;cameraRequest?.abort()}hideModal("cameraAuthModal")};
-function refreshCamera(){if(!cameraAuth)return;cameraGeneration++;clearTimeout(cameraTimer);cameraRequest?.abort();pollCamera(cameraGeneration)}
+$("cameraLarge").onerror=()=>{
+ $("cameraStatus").textContent="Kunne ikke åpne MJPEG-strømmen";
+};
+function showModal(id){$(id).classList.add("open")}
+function hideModal(id){$(id).classList.remove("open");if(id==="cameraModal")$("cameraLarge").removeAttribute("src")}
+const ptzUrl="http://10.0.1.39/axis-cgi/com/ptz.cgi";
+function loginCamera(){window.open("http://10.0.1.39/","_blank","noopener,noreferrer");$("ptzStatus").textContent="Logg inn på kameraets egen side, gå tilbake til TDVP og trykk Oppdater bilde."}
+function refreshCamera(){startCamera();if($("cameraModal").classList.contains("open"))$("cameraLarge").src=cameraUrl+"&_="+Date.now()}
 $("cameraLogin").onclick=$("cameraLoginLarge").onclick=loginCamera;
 $("cameraRefresh").onclick=$("cameraRefreshLarge").onclick=refreshCamera;
+let ptzBusy=false;
 async function sendPtz(action){
- if(ptzBusy||!cameraAuth)return;
- const steps={small:[2,200],medium:[5,500],large:[15,1500]},[angle,zoom]=steps[$("ptzStep").value]||steps.medium;
+ if(ptzBusy)return;
+ const steps={small:[2,200],medium:[5,500],large:[15,1500]};
+ const [angle,zoom]=steps[$("ptzStep").value]||steps.medium;
  const commands={up:"rtilt="+angle,down:"rtilt="+(-angle),left:"rpan="+(-angle),right:"rpan="+angle,in:"rzoom="+zoom,out:"rzoom="+(-zoom),home:"move=home"};
  if(!Object.prototype.hasOwnProperty.call(commands,action))return;
- ptzBusy=true;syncCameraControls();const auth=cameraAuth,controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),5000);
- try{await cameraFetch(ptzUrl+"?"+commands[action],auth,controller.signal);if(cameraAuth===auth)$("ptzStatus").textContent="Kommando mottatt av kameraet."}
- catch(e){if(cameraAuth===auth)$("ptzStatus").textContent=cameraError(e)}
- finally{clearTimeout(timeout);ptzBusy=false;syncCameraControls()}
+ ptzBusy=true;
+ const buttons=[...document.querySelectorAll("[data-ptz]")];buttons.forEach(b=>b.disabled=true);
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),5000);
+ try{
+  const response=await fetch(ptzUrl+"?"+commands[action],{mode:"no-cors",credentials:"include",cache:"no-store",signal:controller.signal});
+  $("ptzStatus").textContent=response.type==="opaque"?"Kommando sendt – kontroller bevegelsen i bildet. Kameraets svar kan ikke leses fra TDVP.":response.ok?"Kommando sendt.":"Kameraet avviste kommandoen.";
+ }catch(e){$("ptzStatus").textContent="Kunne ikke sende PTZ-kommando. Sjekk innlogging og nettleserens tillatelse til lokalnettet, eller bruk kameraets eget grensesnitt."}
+ finally{clearTimeout(timeout);ptzBusy=false;buttons.forEach(b=>b.disabled=false)}
 }
 document.querySelectorAll("[data-ptz]").forEach(b=>b.onclick=()=>sendPtz(b.dataset.ptz));
 document.addEventListener("keydown",e=>{
- if(!$("cameraModal").classList.contains("open")||$("cameraAuthModal").classList.contains("open")||e.repeat||e.ctrlKey||e.altKey||e.metaKey||/^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(e.target.tagName))return;
+ if(!$("cameraModal").classList.contains("open")||e.repeat||e.ctrlKey||e.altKey||e.metaKey||/^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(e.target.tagName))return;
  const keys={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right","+":"in","-":"out",Home:"home"};
  if(Object.prototype.hasOwnProperty.call(keys,e.key)){e.preventDefault();sendPtz(keys[e.key])}
 });
-$("openCamera").onclick=()=>{showModal("cameraModal");if(cameraFrame)$("cameraLarge").src=cameraFrame};
+$("openCamera").onclick=()=>{showModal("cameraModal");$("cameraLarge").src=cameraUrl};
 $("closeCamera").onclick=()=>hideModal("cameraModal");
 $("showLog").onclick=()=>showModal("logModal");
 $("closeLog").onclick=()=>hideModal("logModal");
 for(const id of ["cameraModal","logModal"])$(id).addEventListener("click",e=>{if(e.target===$(id))hideModal(id)});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("cameraAuthModal").classList.contains("open")){$("closeCameraAuth").click();return}hideModal("cameraModal");hideModal("logModal")}});
-clearCamera();
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){hideModal("cameraModal");hideModal("logModal")}});
+startCamera();
 setInterval(()=>$("clock").textContent=new Date().toLocaleString("no-NO"),1000);
 </script></body></html>
